@@ -24,7 +24,7 @@
 <nav class="nav"><div class="wrap"><a class="brand" href="/moxie/"><img src="/img/cub-512.png" alt=""><span>Moxie</span></a><ul><li><a href="/moxie/terms/">Terms</a></li></ul></div></nav>
 <main class="doc">
 <h1>Moxie privacy policy</h1>
-<p class="meta">Last updated 9 December 2026. Applies to the Moxie app for Mac, the Moxie for Google Meet extension and the Moxie waitlist. Volantis Labs makes Moxie.</p>
+<p class="meta">Last updated 11 December 2026. Applies to the Moxie app for Mac, the Moxie for Google Meet extension and the Moxie waitlist. Volantis Labs makes Moxie.</p>
 
 <p>Questions, or requests for a copy or deletion of your data: <a href="mailto:hello@getmoxieapp.com">hello@getmoxieapp.com</a>. We reply within one month.</p>
 
@@ -38,11 +38,24 @@
 
 <h2>Google and Microsoft sign-in and calendar</h2>
 <p>Sign in with Google or Microsoft to connect your calendar, read only. Moxie reads your email address and event titles, times, attendees and meeting links for upcoming meetings, countdowns, note titles and speaker-name suggestions. Calendar events stay on your Mac, never with Moxie or PostHog. They are never sold or used for ads.</p>
-<p>Google access uses the read-only calendar events and calendar list scopes, plus sign-in identity (<code>openid</code> and email). Moxie stores on your Mac the account email, calendar list, event titles, start and end times, attendee names and email addresses, and meeting links. Google also returns event descriptions and locations; Moxie does not store those fields. Microsoft calendars use read-only access and the same stored fields.</p>
+<p>Google access uses the read-only calendar events and calendar list scopes, plus sign-in identity (<code>openid</code>, email and profile). Moxie stores on your Mac the account email, calendar list, event titles, start and end times, attendee names and email addresses, and meeting links. Google also returns event descriptions and locations; Moxie does not store those fields. Microsoft calendars use read-only access and the same stored fields.</p>
 <p><mark>Moxie's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</mark></p>
 
+<h2>How Moxie shares Google user data</h2>
+<p>Except for the one email hash described below, Moxie does not share, transfer, sell or disclose Google user data to third parties, including advertisers, data brokers and AI or ML model providers. This applies to your calendar events, calendar list, Google account name, email address and profile picture. Moxie does not use Google user data to train AI or ML models.</p>
+<p>Google user data goes directly from Google to your Mac and stays there. Volantis Labs (Anup Ghatage) runs no server that receives this data. No one at Volantis Labs can read it.</p>
+<p>If diagnostics are on and your Mac is set to a region that does not ask first, the only data derived from your Google account that Moxie sends off your Mac is a one-way SHA-256 hash of your sign-in email. Your email address stays on your Mac. Moxie sends the hash to PostHog EU, our analytics service provider, only to count usage per install. We never sell the hash. You can turn off diagnostics in Settings under Your data. Calendar data never goes to PostHog or Sentry.</p>
+<p>We would disclose Google user data only if the law required it. Volantis Labs holds no Google user data on any server, so we have none to disclose.</p>
+
+<h2>How Moxie protects your data</h2>
+<p>Moxie encrypts calendar sign-in tokens with a key stored in the macOS Keychain. Moxie never stores the tokens in plain text.</p>
+<p>Calendar events and notes stay in your user account on your Mac. Your macOS account and file permissions protect them. Moxie shows your FileVault status and recommends turning on FileVault disk encryption.</p>
+<p>All traffic between Moxie and external services uses HTTPS (TLS), including requests to the Google and Microsoft APIs and diagnostics. Moxie requests only read-only calendar scopes and never changes your calendars.</p>
+<p>When you sign out, Moxie deletes the sign-in tokens from your Mac and asks Google to revoke its access. You can also remove Moxie's access on the <a href="https://myaccount.google.com/connections">Google Account connections page</a>.</p>
+<p>Diagnostics contain no meeting or calendar content and travel over TLS to our EU processors. PostHog EU keeps usage events for 12 months. Sentry EU keeps crash reports for 30 days.</p>
+
 <h2>Diagnostics</h2>
-<p>Regions that ask first are the EU (including its outermost regions and Åland), EEA, UK, Switzerland, Gibraltar, Jersey, Guernsey, the Isle of Man, Canada, South Korea and China. We also ask first if your Mac’s region cannot be read. In these regions, diagnostics omit account identity even after you agree. Elsewhere, with diagnostics on, Moxie links a SHA-256 hash of your sign-in email to your install ID in PostHog EU to understand usage per owner. Moxie keeps the email address itself on your Mac.</p>
+<p>Regions that ask first are the EU (including its outermost regions and Åland), EEA, UK, Switzerland, Gibraltar, Jersey, Guernsey, the Isle of Man, Canada, South Korea and China. We also ask first if your Mac’s region cannot be read. In these regions, diagnostics omit account identity even after you agree. Elsewhere, with diagnostics on, Moxie links a SHA-256 hash of your sign-in email to your install ID in PostHog EU to count usage per install. Moxie keeps the email address itself on your Mac.</p>
 <p>Usage diagnostics include a random install ID, device and app details, counts, timings, error codes and fixed choices, never meeting content. Daily diagnostics include activity totals, and storage and security status. Management checks report yes/no answers, never company names, domains or tokens.</p>
 <p>Crash reports include technical details and stack frames, without error messages or breadcrumbs. Raw crash dumps are processed locally and then deleted.</p>
 <p>Usage events use PostHog EU and are kept for 12 months. Crash reports use Sentry EU and are kept for 30 days. Diagnostics are never sold.</p>
