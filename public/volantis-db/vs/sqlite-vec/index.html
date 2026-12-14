@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volantis DB vs sqlite-vec: vector search in your app compared</title>
+<meta name="description" content="Volantis DB and sqlite-vec compared: speed on BEIR, exact and approximate search, full-text, hybrid and graph search, languages, platforms and license. With the cases where sqlite-vec is the better choice.">
+<!-- seo -->
+<link rel="canonical" href="https://volantislabs.dev/volantis-db/vs/sqlite-vec/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Volantis Labs">
+<meta property="og:url" content="https://volantislabs.dev/volantis-db/vs/sqlite-vec/">
+<meta property="og:title" content="Volantis DB vs sqlite-vec: vector search in your app compared">
+<meta property="og:description" content="Volantis DB and sqlite-vec compared: speed on BEIR, exact and approximate search, full-text, hybrid and graph search, languages, platforms and license. With the cases where sqlite-vec is the better choice.">
+<meta property="og:image" content="https://volantislabs.dev/img/volantis-db/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Volantis DB vs sqlite-vec: vector search in your app compared", "description": "Volantis DB and sqlite-vec compared: speed on BEIR, exact and approximate search, full-text, hybrid and graph search, languages, platforms and license. With the cases where sqlite-vec is the better choice.", "url": "https://volantislabs.dev/volantis-db/vs/sqlite-vec/", "dateModified": "2026-12-13", "about": [{"@type": "SoftwareApplication", "name": "Volantis DB", "url": "https://volantislabs.dev/volantis-db/"}, {"@type": "SoftwareApplication", "name": "sqlite-vec"}], "publisher": {"@type": "Organization", "name": "Volantis Labs", "url": "https://volantislabs.dev/"}}</script>
+<!-- /seo -->
+<link rel="icon" href="/img/volantis-db/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/volantis-db/favicon.png" type="image/png">
+<link rel="stylesheet" href="/volantis-db/db.css">
+<script src="/volantis-db/db.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1.5 1.5 0 00-1.5-1.5h-6A1.5 1.5 0 002 3v6A1.5 1.5 0 003.5 10.5H4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/volantis-db/"><img src="/img/volantis-db/logo.svg" alt="">Volantis DB <span class="ver">v0.1.0</span></a>
+    <nav aria-label="Volantis DB">
+      <a href="/volantis-db/benchmarks/">Benchmarks</a>
+      <a href="/volantis-db/docs/">Docs</a>
+      <a class="gh hide-sm" href="https://github.com/volantis-labs/volantis-db" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+      <a class="btn sm" href="/volantis-db/docs/get-started/install/">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Compare</span>
+    <h1>Volantis DB vs sqlite-vec</h1>
+    <p>sqlite-vec adds vector search to SQLite. Volantis DB is a separate engine with an approximate index, BM25, hybrid and graph search. On large sets, an index is much faster than a scan.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <article class="prose">
+    <section id="glance">
+      <h2>At a glance</h2>
+      <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>Volantis DB</th><th>sqlite-vec</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Runs inside your app</th><td>Yes. A library in your process. No server.</td><td>Yes. A SQLite extension in pure C with no dependencies.</td></tr>
+          <tr><th scope="row">Server or cloud</th><td>No. No network protocol and no replication. One writer for each store.</td><td>Through SQLite-based services that load extensions, such as rqlite</td></tr>
+          <tr><th scope="row">Languages</th><td>Python, Node.js / TypeScript, Rust, Swift, C</td><td>Any language with SQLite: packages for Python, Node.js, Ruby, Rust, Go, C and WebAssembly</td></tr>
+          <tr><th scope="row">Platforms</th><td>macOS (Apple silicon and Intel), Windows x64. Not Linux, iOS or Android yet.</td><td>Wherever SQLite runs, including Linux, mobile and the browser (WebAssembly)</td></tr>
+          <tr><th scope="row">Vector index</th><td>Vamana graph with 4-bit RaBitQ codes, then exact float32 re-scoring. Exact scan for small segments.</td><td>Exact k-nearest-neighbour search (<code>vec0</code> virtual table). No approximate index in the docs.</td></tr>
+          <tr><th scope="row">Full-text search</th><td>BM25 with stemming, accent folding and prefix search</td><td>Not in sqlite-vec. SQLite has its own FTS5 extension.</td></tr>
+          <tr><th scope="row">Hybrid search</th><td>Yes. Vector and BM25 on one snapshot, fused.</td><td>Not built in. You can combine sqlite-vec and FTS5 results in your own SQL.</td></tr>
+          <tr><th scope="row">Graph queries</th><td>Yes. A property graph with a bounded openCypher profile. Call search inside Cypher.</td><td>Not in the docs</td></tr>
+          <tr><th scope="row">Text to vectors</th><td>Built-in on-device model pair (macOS). On Windows, bring your own vectors.</td><td>No. Bring your own vectors, or use the separate sqlite-lembed or sqlite-rembed extensions.</td></tr>
+          <tr><th scope="row">License</th><td>GPL-3.0</td><td>MIT or Apache-2.0</td></tr>
+          <tr><th scope="row">Version</th><td>0.1.0</td><td>0.1.9 (PyPI, 31 March 2026). Pre-v1.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Facts about sqlite-vec come from its own docs and package pages, checked on 13 December 2026. Sources are at the end of this page. Tell us if something changed: <a href="https://github.com/volantis-labs/volantis-db/issues" rel="noopener">open an issue</a>.</p>
+    </section>
+
+    <section id="speed">
+      <h2>Speed at the same accuracy</h2>
+      <p>On SciFact (5,183 documents), both had the same nDCG@10, and Volantis DB was about 42× faster. On TREC-COVID (171,332 documents), sqlite-vec took 82.36 ms at p95 and Volantis DB took 0.11 ms. An exact scan reads every vector, so its time grows with the number of rows. We have no sqlite-vec nDCG@10 for TREC-COVID and no result for Natural Questions.</p>
+      <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>BEIR dataset</th><th class="n">Volantis DB p95</th><th class="n">nDCG@10</th><th class="n">sqlite-vec p95</th><th class="n">nDCG@10</th></tr></thead>
+        <tbody>
+          <tr><td>SciFact<br><span class="note">5,183 documents</span></td><td class="n">0.06 ms</td><td class="n">0.69</td><td class="n">2.53 ms</td><td class="n">0.69</td></tr>
+          <tr><td>TREC-COVID<br><span class="note">171,332 documents</span></td><td class="n">0.11 ms</td><td class="n">0.83</td><td class="n">82.36 ms</td><td class="n">—</td></tr>
+          <tr><td>Natural Questions<br><span class="note">2,681,468 documents</span></td><td class="n">0.88 ms</td><td class="n">0.73</td><td class="n">—</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Vector search only, with precomputed query vectors, k = 10, warm indexes, on one Apple M3 Max MacBook Pro. A dash means we have no published result. Lower p95 is faster; higher nDCG@10 is more accurate.</p>
+      <div class="callout"><b>Check these numbers on your data.</b> The harness that ran sqlite-vec, its version and its index settings are not public yet. One index setting can change a result a lot. Read the <a href="/volantis-db/benchmarks/">method and all numbers</a>.</div>
+    </section>
+
+    <section id="choose-them">
+      <h2>When to choose sqlite-vec</h2>
+      <ul>
+        <li>Your app already uses SQLite and your vectors are few, for example some thousands. An exact scan is fast enough there, and you keep one database file.</li>
+        <li>You need Linux, iOS, Android or the browser. Volantis DB runs only on macOS and Windows x64 today.</li>
+        <li>You want to join vectors with your other tables in plain SQL.</li>
+        <li>Your product cannot include GPL code. sqlite-vec is MIT or Apache-2.0.</li>
+      </ul>
+    </section>
+
+    <section id="choose-us">
+      <h2>When to choose Volantis DB</h2>
+      <ul>
+        <li>You have many vectors and need fast queries. Volantis DB uses an approximate graph index, then re-scores the best candidates exactly.</li>
+        <li>You want BM25 and hybrid search that are built in, not assembled from two extensions.</li>
+        <li>You want a text model included, so you do not compute embeddings yourself.</li>
+        <li>You need graph queries with search inside them.</li>
+      </ul>
+      <p><a class="btn" href="/volantis-db/docs/get-started/install/">Install Volantis DB</a></p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://github.com/asg017/sqlite-vec" rel="noopener">sqlite-vec on GitHub</a></li>
+        <li><a href="https://alexgarcia.xyz/sqlite-vec/" rel="noopener">sqlite-vec docs</a></li>
+        <li><a href="https://alexgarcia.xyz/sqlite-vec/api-reference.html" rel="noopener">sqlite-vec API reference</a></li>
+        <li><a href="https://pypi.org/project/sqlite-vec/" rel="noopener">sqlite-vec on PyPI</a></li>
+        <li><a href="/volantis-db/benchmarks/">Volantis DB benchmarks: method and all numbers</a></li>
+        <li><a href="/volantis-db/">Volantis DB: features, platforms and limits</a></li>
+      </ul>
+      <p class="note">Other comparisons: <a href="/volantis-db/vs/chroma/">Volantis DB vs Chroma</a> · <a href="/volantis-db/vs/lancedb/">Volantis DB vs LanceDB</a></p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Volantis Labs · Volantis DB is free and open source under GPL-3.0</span>
+    <nav aria-label="Footer">
+      <a href="/volantis-db/benchmarks/">Benchmarks</a>
+      <a href="/volantis-db/docs/">Docs</a>
+      <a href="https://github.com/volantis-labs/volantis-db/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+      <a href="https://github.com/volantis-labs/volantis-db" rel="noopener">GitHub</a>
+      <a href="/moxie/">Moxie</a>
+      <a href="/">Volantis Labs</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

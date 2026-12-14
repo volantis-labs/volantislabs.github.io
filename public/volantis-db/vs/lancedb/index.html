@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volantis DB vs LanceDB: embedded vector search compared</title>
+<meta name="description" content="Volantis DB and LanceDB compared: speed on BEIR at the same accuracy, full-text, hybrid and graph search, languages, platforms and license. With the cases where LanceDB is the better choice.">
+<!-- seo -->
+<link rel="canonical" href="https://volantislabs.dev/volantis-db/vs/lancedb/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Volantis Labs">
+<meta property="og:url" content="https://volantislabs.dev/volantis-db/vs/lancedb/">
+<meta property="og:title" content="Volantis DB vs LanceDB: embedded vector search compared">
+<meta property="og:description" content="Volantis DB and LanceDB compared: speed on BEIR at the same accuracy, full-text, hybrid and graph search, languages, platforms and license. With the cases where LanceDB is the better choice.">
+<meta property="og:image" content="https://volantislabs.dev/img/volantis-db/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Volantis DB vs LanceDB: embedded vector search compared", "description": "Volantis DB and LanceDB compared: speed on BEIR at the same accuracy, full-text, hybrid and graph search, languages, platforms and license. With the cases where LanceDB is the better choice.", "url": "https://volantislabs.dev/volantis-db/vs/lancedb/", "dateModified": "2026-12-13", "about": [{"@type": "SoftwareApplication", "name": "Volantis DB", "url": "https://volantislabs.dev/volantis-db/"}, {"@type": "SoftwareApplication", "name": "LanceDB"}], "publisher": {"@type": "Organization", "name": "Volantis Labs", "url": "https://volantislabs.dev/"}}</script>
+<!-- /seo -->
+<link rel="icon" href="/img/volantis-db/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/volantis-db/favicon.png" type="image/png">
+<link rel="stylesheet" href="/volantis-db/db.css">
+<script src="/volantis-db/db.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1.5 1.5 0 00-1.5-1.5h-6A1.5 1.5 0 002 3v6A1.5 1.5 0 003.5 10.5H4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/volantis-db/"><img src="/img/volantis-db/logo.svg" alt="">Volantis DB <span class="ver">v0.1.0</span></a>
+    <nav aria-label="Volantis DB">
+      <a href="/volantis-db/benchmarks/">Benchmarks</a>
+      <a href="/volantis-db/docs/">Docs</a>
+      <a class="gh hide-sm" href="https://github.com/volantis-labs/volantis-db" rel="noopener"><svg width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+      <a class="btn sm" href="/volantis-db/docs/get-started/install/">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Compare</span>
+    <h1>Volantis DB vs LanceDB</h1>
+    <p>Both are embedded libraries with vector, BM25 and hybrid search. LanceDB adds object storage and an enterprise service. Volantis DB adds graph queries, and was faster on the two BEIR datasets where we have a LanceDB result.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <article class="prose">
+    <section id="glance">
+      <h2>At a glance</h2>
+      <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th></th><th>Volantis DB</th><th>LanceDB</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Runs inside your app</th><td>Yes. A library in your process. No server.</td><td>Yes. LanceDB Embedded runs in your process, with data on local disk or object storage.</td></tr>
+          <tr><th scope="row">Server or cloud</th><td>No. No network protocol and no replication. One writer for each store.</td><td>Yes. LanceDB Enterprise (managed or in your own cloud) and a REST API.</td></tr>
+          <tr><th scope="row">Languages</th><td>Python, Node.js / TypeScript, Rust, Swift, C</td><td>Python, TypeScript, Rust, REST</td></tr>
+          <tr><th scope="row">Platforms</th><td>macOS (Apple silicon and Intel), Windows x64. Not Linux, iOS or Android yet.</td><td>Wherever its Python, TypeScript or Rust packages run, Linux included</td></tr>
+          <tr><th scope="row">Vector index</th><td>Vamana graph with 4-bit RaBitQ codes, then exact float32 re-scoring. Exact scan for small segments.</td><td>IVF (with PQ, SQ or RQ) and IVF-HNSW. Brute-force scan as a fallback.</td></tr>
+          <tr><th scope="row">Full-text search</th><td>BM25 with stemming, accent folding and prefix search</td><td>Yes. Full-text index with BM25 ranking.</td></tr>
+          <tr><th scope="row">Hybrid search</th><td>Yes. Vector and BM25 on one snapshot, fused.</td><td>Yes</td></tr>
+          <tr><th scope="row">Graph queries</th><td>Yes. A property graph with a bounded openCypher profile. Call search inside Cypher.</td><td>Not in the docs</td></tr>
+          <tr><th scope="row">Text to vectors</th><td>Built-in on-device model pair (macOS). On Windows, bring your own vectors.</td><td>Embedding registry for model providers, or your own vectors</td></tr>
+          <tr><th scope="row">License</th><td>GPL-3.0</td><td>Apache-2.0</td></tr>
+          <tr><th scope="row">Version</th><td>0.1.0</td><td>0.42.1 (PyPI, 30 November 2026)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Facts about LanceDB come from its own docs and package pages, checked on 13 December 2026. Sources are at the end of this page. Tell us if something changed: <a href="https://github.com/volantis-labs/volantis-db/issues" rel="noopener">open an issue</a>.</p>
+    </section>
+
+    <section id="speed">
+      <h2>Speed at the same accuracy</h2>
+      <p>Volantis DB was about 28× faster on SciFact and about 56× faster on TREC-COVID, at the same nDCG@10. We have no LanceDB result for Natural Questions yet.</p>
+      <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th>BEIR dataset</th><th class="n">Volantis DB p95</th><th class="n">nDCG@10</th><th class="n">LanceDB p95</th><th class="n">nDCG@10</th></tr></thead>
+        <tbody>
+          <tr><td>SciFact<br><span class="note">5,183 documents</span></td><td class="n">0.06 ms</td><td class="n">0.69</td><td class="n">1.71 ms</td><td class="n">0.69</td></tr>
+          <tr><td>TREC-COVID<br><span class="note">171,332 documents</span></td><td class="n">0.11 ms</td><td class="n">0.83</td><td class="n">6.14 ms</td><td class="n">0.83</td></tr>
+          <tr><td>Natural Questions<br><span class="note">2,681,468 documents</span></td><td class="n">0.88 ms</td><td class="n">0.73</td><td class="n">—</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Vector search only, with precomputed query vectors, k = 10, warm indexes, on one Apple M3 Max MacBook Pro. A dash means we have no published result. Lower p95 is faster; higher nDCG@10 is more accurate.</p>
+      <div class="callout"><b>Check these numbers on your data.</b> The harness that ran LanceDB, its version and its index settings are not public yet. One index setting can change a result a lot. Read the <a href="/volantis-db/benchmarks/">method and all numbers</a>.</div>
+    </section>
+
+    <section id="choose-them">
+      <h2>When to choose LanceDB</h2>
+      <ul>
+        <li>Your data is large and lives in object storage. LanceDB Embedded can keep its data there or on local disk.</li>
+        <li>You deploy on Linux, or you need a managed service later. Volantis DB runs only on macOS and Windows x64 today, and has no server.</li>
+        <li>Your product cannot include GPL code. LanceDB is Apache-2.0.</li>
+        <li>You want SQL filters with scalar indexes (BTREE, BITMAP, LABEL_LIST) next to your vectors.</li>
+      </ul>
+    </section>
+
+    <section id="choose-us">
+      <h2>When to choose Volantis DB</h2>
+      <ul>
+        <li>You need graph queries as well as search: a property graph with openCypher, and search called inside Cypher.</li>
+        <li>You ship a desktop app and want the lowest query latency on small and medium stores.</li>
+        <li>You want an on-device text model on the Mac, with no API key and no network call at query time.</li>
+        <li>You want database guarantees in the app: a write-ahead log, one snapshot for each query, deadlines, cancel and memory budgets.</li>
+      </ul>
+      <p><a class="btn" href="/volantis-db/docs/get-started/install/">Install Volantis DB</a></p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://github.com/lancedb/lancedb" rel="noopener">LanceDB on GitHub</a></li>
+        <li><a href="https://docs.lancedb.com/indexing" rel="noopener">LanceDB indexing docs</a></li>
+        <li><a href="https://docs.lancedb.com/basics/embedded-vs-enterprise" rel="noopener">LanceDB Embedded and Enterprise</a></li>
+        <li><a href="https://pypi.org/project/lancedb/" rel="noopener">lancedb on PyPI</a></li>
+        <li><a href="/volantis-db/benchmarks/">Volantis DB benchmarks: method and all numbers</a></li>
+        <li><a href="/volantis-db/">Volantis DB: features, platforms and limits</a></li>
+      </ul>
+      <p class="note">Other comparisons: <a href="/volantis-db/vs/chroma/">Volantis DB vs Chroma</a> · <a href="/volantis-db/vs/sqlite-vec/">Volantis DB vs sqlite-vec</a></p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Volantis Labs · Volantis DB is free and open source under GPL-3.0</span>
+    <nav aria-label="Footer">
+      <a href="/volantis-db/benchmarks/">Benchmarks</a>
+      <a href="/volantis-db/docs/">Docs</a>
+      <a href="https://github.com/volantis-labs/volantis-db/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+      <a href="https://github.com/volantis-labs/volantis-db" rel="noopener">GitHub</a>
+      <a href="/moxie/">Moxie</a>
+      <a href="/">Volantis Labs</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

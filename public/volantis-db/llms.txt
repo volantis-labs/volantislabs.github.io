@@ -34,6 +34,7 @@
 - Docs for LLMs: https://volantislabs.dev/volantis-db/docs/llms.txt (all pages in one file: https://volantislabs.dev/volantis-db/docs/llms-full.txt)
 - Quick start: https://volantislabs.dev/volantis-db/docs/get-started/text-in-text-out/
 - Benchmarks and method: https://volantislabs.dev/volantis-db/benchmarks/
+- Comparisons: https://volantislabs.dev/volantis-db/vs/chroma/ , https://volantislabs.dev/volantis-db/vs/lancedb/ , https://volantislabs.dev/volantis-db/vs/sqlite-vec/
 - Source: https://github.com/volantis-labs/volantis-db
 - Node guide: https://github.com/volantis-labs/volantis-db/blob/main/bindings/node/README.md
 - Python guide: https://github.com/volantis-labs/volantis-db/blob/main/bindings/python/README.md
