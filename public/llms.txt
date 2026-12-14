@@ -25,5 +25,6 @@
 - [Volantis DB vs Chroma](https://volantislabs.dev/volantis-db/vs/chroma/)
 - [Volantis DB vs LanceDB](https://volantislabs.dev/volantis-db/vs/lancedb/)
 - [Volantis DB vs sqlite-vec](https://volantislabs.dev/volantis-db/vs/sqlite-vec/)
+- [Moxie compared with other AI meeting note apps](https://volantislabs.dev/moxie/vs/): one page each for Granola, Otter, Fathom, Fellow, Circleback, Grain, Krisp, Wave, Cluely, Meetily, Anarlog and Yogurt.
 - [Moxie privacy policy](https://volantislabs.dev/moxie/privacy/)
 - [Moxie terms of use](https://volantislabs.dev/moxie/terms/)

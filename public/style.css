@@ -41,3 +41,18 @@ footer .wrap { max-width: 1100px; margin: 0 auto; padding: 20px clamp(16px, 4vw,
 footer p { margin: 0; }
 footer nav { display: flex; gap: 14px; }
 footer a { color: inherit; }
+
+/* Comparison pages (/moxie/vs/). */
+.doc.cmp { max-width: 54rem; }
+.doc .eyebrow { color: var(--orange); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .75rem; }
+.doc .lede { font-size: 1.2rem; color: var(--muted); margin: 1rem 0 0; }
+.doc .tbl { overflow-x: auto; margin: 1rem 0; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+.doc table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .92rem; line-height: 1.5; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.doc thead th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #f6f6f8; }
+.doc tbody th { width: 9.5rem; font-weight: 600; }
+.doc tbody tr:last-child > * { border-bottom: 0; }
+.doc td { color: #3a3a3c; }
+.doc .cta { display: inline-block; background: var(--ink); color: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-weight: 600; text-decoration: none; }
+.doc .cta:hover { text-decoration: none; background: #000; }
+.doc ul.src { font-size: .92rem; }
