@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Volantis Labs</title>
+<title>Volantis Labs: private AI that runs on your own computer</title>
 <meta name="description" content="There's a lot of AI, but this one is yours. Volantis Labs builds private AI that runs on your own computer: Moxie, AI-powered meeting notes and prep, and Volantis DB, an embedded database for vector, full-text and graph search.">
 <!-- seo -->
 <link rel="canonical" href="https://volantislabs.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Volantis Labs">
 <meta property="og:url" content="https://volantislabs.dev/">
-<meta property="og:title" content="Volantis Labs">
+<meta property="og:title" content="Volantis Labs: private AI that runs on your own computer">
 <meta property="og:description" content="There&#x27;s a lot of AI, but this one is yours. Volantis Labs builds private AI that runs on your own computer: Moxie, AI-powered meeting notes and prep, and Volantis DB, an embedded database for vector, full-text and graph search.">
 <meta property="og:image" content="https://volantislabs.dev/img/volantis-mark-512.png">
 <meta property="og:image:width" content="512">
@@ -38,6 +38,11 @@ h1 { font-size:clamp(2.8rem,7vw,5.2rem); font-weight:700; letter-spacing:-.04em;
 .card .go { margin-left:auto; font-size:1.6rem; color:var(--orange); }
 .cards { display:grid; gap:16px; max-width:560px; margin:0 auto; }
 .card.db img { width:84px; height:auto; padding:6px; }
+.more { text-align:left; font-size:.95rem; color:var(--muted); padding:0 8px; margin-bottom:20px; }
+.more:last-child { margin-bottom:0; }
+.more b { color:var(--ink); }
+.more .links { display:block; margin-top:6px; }
+.more a { color:var(--ink); margin-right:18px; white-space:nowrap; text-decoration-color:var(--orange); text-underline-offset:3px; }
 footer { padding:20px clamp(16px,4vw,40px) 32px; color:var(--muted); font-size:.82rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 footer a { color:inherit; }
 nav .brand { display:inline-flex; align-items:center; gap:.55rem; }
@@ -56,11 +61,15 @@ nav .brand img { width:30px; height:30px; }
         <div><h2>Moxie</h2><p>AI-powered meeting notes and prep. Fully local, completely free.</p></div>
         <span class="go">→</span>
       </a>
+      <p class="more"><b>Moxie</b> is a free, open-source AI meeting notes app for Mac. It records and transcribes your meetings on your own computer, then writes notes that link to the transcript. Your recordings and notes stay on your devices.
+        <span class="links"><a href="/moxie/docs/">Moxie docs</a><a href="/moxie/docs/get-started/install/">Install Moxie</a></span></p>
       <a class="card db" href="/volantis-db/">
         <img src="/img/volantis-db/logo.svg" alt="">
         <div><h2>Volantis DB</h2><p>Vector, full-text and graph search inside your app. The engine under Moxie.</p></div>
         <span class="go">→</span>
       </a>
+      <p class="more"><b>Volantis DB</b> is a free, open-source embedded database for vector, full-text (BM25), hybrid and graph search. It runs in your process, with bindings for Rust, C, Python, Node.js and Swift.
+        <span class="links"><a href="/volantis-db/docs/">Volantis DB docs</a><a href="/volantis-db/benchmarks/">Volantis DB benchmarks</a></span></p>
     </div>
   </div>
 </main>
